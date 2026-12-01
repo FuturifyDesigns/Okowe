@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <title>Get the Okowe App — Coming Soon on iOS &amp; Android</title>
   <meta name="description" content="The Okowe app is coming soon on the App Store and Google Play. Download soon to explore schools across Botswana and Zimbabwe." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -60,19 +60,35 @@
       <div class="coming-soon reveal">
         <span class="badge">Coming soon</span>
         <div class="coming-visual">
-          <picture>
-            <source type="image/webp" srcset="assets/photos/cards/coming-soon-banner.webp" />
-            <img src="assets/photos/cards/coming-soon-banner.jpg" alt="Okowe coming soon — your next school journey starts here" width="1100" height="660" decoding="async" fetchpriority="high" />
-          </picture>
+          <img
+            src="assets/photos/okowe-coming-soon.jpg"
+            srcset="assets/photos/okowe-coming-soon.webp 1024w, assets/photos/okowe-coming-soon.jpg 1024w"
+            sizes="(max-width: 720px) 100vw, 720px"
+            alt="Okowe coming soon — your next school journey starts here"
+            width="1024"
+            height="614"
+            decoding="async"
+            fetchpriority="high"
+          />
         </div>
         <h1>The Okowe app is almost ready.</h1>
         <p>
-          We’re finishing store listings for iOS and Android. Check back soon to download Okowe
-          and start exploring schools across Botswana and Zimbabwe.
+          We’re finishing store listings for <strong>iOS</strong> and <strong>Android</strong>.
+          Check back soon to download Okowe and start exploring schools across Botswana and Zimbabwe.
         </p>
         <div class="store-btns" aria-label="Store buttons coming soon">
-          <div class="store-btn"><span><small>Download on the</small>App Store</span></div>
-          <div class="store-btn"><span><small>Get it on</small>Google Play</span></div>
+          <div class="store-btn" aria-label="App Store coming soon">
+            <span class="store-logo" aria-hidden="true">
+              <img src="assets/icons/apple-store.svg" alt="" />
+            </span>
+            <span><small>Download on the</small>App Store</span>
+          </div>
+          <div class="store-btn" aria-label="Google Play coming soon">
+            <span class="store-logo" aria-hidden="true">
+              <img src="assets/icons/google-play.svg" alt="" />
+            </span>
+            <span><small>Get it on</small>Google Play</span>
+          </div>
         </div>
         <div class="hero-cta">
           <a class="btn btn-ghost" href="features.html">Browse features</a>

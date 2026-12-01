@@ -92,13 +92,13 @@
     const isGetApp = Boolean(document.querySelector(".coming-soon"));
     gsap.fromTo(
       intro,
-      { opacity: 0, x: isGetApp ? 0 : -28, y: isGetApp ? 18 : 12 },
+      { opacity: 0, x: isGetApp ? 0 : -28, y: isGetApp ? 16 : 12 },
       {
         opacity: 1,
         x: 0,
         y: 0,
         duration: 0.85,
-        stagger: 0.09,
+        stagger: isGetApp ? 0.05 : 0.09,
         ease: "power3.out",
         clearProps: "transform",
       }
