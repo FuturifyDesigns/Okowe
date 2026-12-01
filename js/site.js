@@ -26,7 +26,7 @@
     });
   });
 
-  document.querySelectorAll(".f-card, .step, .region-card, .tree-node").forEach((card) => {
+  document.querySelectorAll(".feature-cards .f-card, .step, .region-card, .tree-node").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width - 0.5) * 7;
@@ -138,7 +138,7 @@
     );
   });
 
-  // Home / grid feature cards — soft slide, keep visible (no white gap under title)
+  // Home / remaining feature-card grids (if any)
   document.querySelectorAll(".feature-cards").forEach((grid) => {
     const cards = grid.querySelectorAll(".f-card");
     const section = grid.closest(".section") || grid;
@@ -156,6 +156,108 @@
       },
     });
   });
+
+  // Home tools showcase — automatic one-by-one card marquee
+  const showcase = document.querySelector("#toolsShowcase");
+  if (showcase) {
+    const track = showcase.querySelector(".card-showcase-track");
+    const slides = Array.from(showcase.querySelectorAll(".showcase-slide"));
+    const dotsWrap = showcase.querySelector(".card-showcase-dots");
+    const prevBtn = showcase.querySelector(".showcase-prev");
+    const nextBtn = showcase.querySelector(".showcase-next");
+    let index = 0;
+    let timer = null;
+    const AUTO_MS = 3400;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", `Show tool ${i + 1}`);
+      if (i === 0) dot.classList.add("is-active");
+      dot.addEventListener("click", () => goTo(i, true));
+      dotsWrap?.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsWrap?.querySelectorAll("button") || []);
+
+    const layout = () => {
+      if (!track || !slides.length) return;
+      const viewport = showcase.querySelector(".card-showcase-viewport");
+      const slide = slides[0];
+      const slideWidth = slide.getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(track).gap || "16") || 16;
+      const viewportWidth = viewport.getBoundingClientRect().width;
+      const offset = Math.max((viewportWidth - slideWidth) / 2, 0);
+      gsap.set(track, {
+        x: offset - index * (slideWidth + gap),
+      });
+    };
+
+    const sync = () => {
+      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+      dots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
+    };
+
+    const goTo = (next, user = false) => {
+      if (!slides.length) return;
+      index = (next + slides.length) % slides.length;
+      sync();
+      const slide = slides[0];
+      const viewport = showcase.querySelector(".card-showcase-viewport");
+      const slideWidth = slide.getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(track).gap || "16") || 16;
+      const viewportWidth = viewport.getBoundingClientRect().width;
+      const offset = Math.max((viewportWidth - slideWidth) / 2, 0);
+      gsap.to(track, {
+        x: offset - index * (slideWidth + gap),
+        duration: 0.7,
+        ease: "power3.inOut",
+      });
+      if (user) restart();
+    };
+
+    const next = () => goTo(index + 1);
+    const prev = () => goTo(index - 1, true);
+
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    };
+
+    const start = () => {
+      stop();
+      timer = window.setInterval(next, AUTO_MS);
+    };
+
+    const restart = () => {
+      stop();
+      start();
+    };
+
+    nextBtn?.addEventListener("click", () => {
+      goTo(index + 1, true);
+    });
+    prevBtn?.addEventListener("click", prev);
+
+    showcase.addEventListener("pointerenter", stop);
+    showcase.addEventListener("pointerleave", start);
+
+    layout();
+    sync();
+    start();
+    window.addEventListener("resize", () => {
+      layout();
+    });
+
+    gsap.from(showcase, {
+      opacity: 0,
+      y: 18,
+      duration: 0.7,
+      ease: "power3.out",
+      scrollTrigger: { trigger: showcase, start: "top 90%" },
+    });
+  }
 
   // Features page tree — alternate left / right on scroll
   const treeNodes = gsap.utils.toArray(".tree-node");
