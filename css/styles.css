@@ -723,6 +723,39 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   object-fit: cover;
 }
 
+.error-panel {
+  max-width: 560px;
+  margin: 0.5rem auto 1.5rem;
+  text-align: center;
+  padding: 1.25rem 0.75rem 2rem;
+}
+
+.error-panel .hero-cta {
+  justify-content: center;
+}
+
+.error-code {
+  margin: 0 0 0.35rem;
+  font-size: clamp(3.2rem, 10vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: var(--teal);
+}
+
+.error-panel h1 {
+  margin: 0.35rem 0 0.75rem;
+  font-size: clamp(1.55rem, 4vw, 2.2rem);
+  color: var(--navy);
+  letter-spacing: -0.03em;
+}
+
+.error-panel p {
+  margin: 0 auto 1.15rem;
+  color: var(--muted);
+  max-width: 34rem;
+}
+
 .coming-soon {
   display: flex;
   flex-direction: column;
