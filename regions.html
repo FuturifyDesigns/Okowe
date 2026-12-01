@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Regions — Okowe</title>
-  <meta name="description" content="Okowe currently covers private education discovery across Botswana and Zimbabwe." />
+  <meta name="description" content="Explore Okowe coverage in Botswana and Zimbabwe: schools, rankings, uniforms, transport, and tutoring." />
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,45 +42,89 @@
     <section class="page-hero">
       <div class="page-hero-inner">
         <p class="eyebrow reveal">Regions</p>
-        <h1 class="reveal">Two countries. One school search.</h1>
-        <p class="reveal">Browse private schools, rankings, and services in Botswana and Zimbabwe from the same app.</p>
+        <h1 class="reveal">Built for Botswana &amp; Zimbabwe families.</h1>
+        <p class="reveal">One app for private school discovery, rankings, uniforms, tutoring, and school transport across both countries.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="section-inner region-cards">
-        <article class="region-card" style="background-image:url('assets/photos/zimbabwe.jpg')">
-          <div class="region-body">
-            <p class="card-kicker">Premier destination</p>
-            <h3>Zimbabwe</h3>
-            <p>Heritage campuses, Cambridge pathways, rankings, and school transport across key corridors.</p>
+      <div class="section-inner country-grid">
+        <article class="country-card">
+          <div class="country-flag">
+            <img src="assets/flags/botswana.png" alt="Flag of Botswana" />
+          </div>
+          <div class="country-body">
+            <p class="card-kicker">Southern Africa</p>
+            <h2>Botswana</h2>
+            <p class="country-lead">Curated private school insights for Gaborone and beyond, with fees shown in BWP.</p>
+            <ul class="country-points">
+              <li>Private school search with PSLE / BGCSE pathways</li>
+              <li>Admissions, bursaries, and campus updates</li>
+              <li>Official uniforms and pre-loved exchange</li>
+              <li>Tutoring from primary through tertiary</li>
+            </ul>
+            <div class="country-meta">
+              <span>Currency: BWP</span>
+              <span>Focus: Gaborone &amp; regions</span>
+            </div>
           </div>
         </article>
-        <article class="region-card" style="background-image:url('assets/photos/botswana.jpg')">
-          <div class="region-body">
-            <p class="card-kicker">Modern horizons</p>
-            <h3>Botswana</h3>
-            <p>Private school listings, bursary updates, uniforms in BWP, and campus details for local families.</p>
+
+        <article class="country-card">
+          <div class="country-flag">
+            <img src="assets/flags/zimbabwe.jpg" alt="Flag of Zimbabwe" />
+          </div>
+          <div class="country-body">
+            <p class="card-kicker">Southern Africa</p>
+            <h2>Zimbabwe</h2>
+            <p class="country-lead">Heritage campuses, Cambridge and ZIMSEC pathways, plus school transport corridors.</p>
+            <ul class="country-points">
+              <li>Rankings for Cambridge and ZIMSEC schools</li>
+              <li>Side-by-side compare on fees and boarding</li>
+              <li>School transport routes, bookings, and alerts</li>
+              <li>Academic hub updates for enrolment season</li>
+            </ul>
+            <div class="country-meta">
+              <span>Curricula: Cambridge · ZIMSEC</span>
+              <span>Focus: Harare corridors</span>
+            </div>
           </div>
         </article>
       </div>
+    </section>
 
-      <div class="section-inner" style="margin-top:1.25rem">
+    <section class="section tight">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="eyebrow reveal">What you can do in each region</p>
+          <h2 class="reveal">Same tools. Local context.</h2>
+        </div>
         <div class="feature-cards">
           <article class="f-card">
-            <div class="f-card-media"><img src="assets/photos/zimbabwe.jpg" alt="School campus in Zimbabwe" /></div>
+            <div class="f-card-media"><img src="assets/photos/botswana.jpg" alt="Students on a Botswana campus" /></div>
             <div class="f-card-body">
-              <h3>Zimbabwe focus</h3>
-              <p>Leaderboards for ZIMSEC and Cambridge schools with pass rates, tuition notes, and shortlist actions.</p>
+              <h3>Botswana schools</h3>
+              <p>Browse registered private campuses, ratings, and tuition markers tailored to local families.</p>
             </div>
           </article>
           <article class="f-card">
-            <div class="f-card-media"><img src="assets/photos/botswana.jpg" alt="School campus in Botswana" /></div>
+            <div class="f-card-media"><img src="assets/photos/zimbabwe.jpg" alt="Students on a Zimbabwe campus" /></div>
             <div class="f-card-body">
-              <h3>Botswana focus</h3>
-              <p>Top private schools with PSLE / BGCSE pathways, registration badges, and clear fee markers.</p>
+              <h3>Zimbabwe schools</h3>
+              <p>Explore heritage and modern campuses with clear curriculum and boarding information.</p>
             </div>
           </article>
+          <article class="f-card">
+            <div class="f-card-media"><img src="assets/photos/transport.jpg" alt="School transport service" /></div>
+            <div class="f-card-body">
+              <h3>Transport coverage</h3>
+              <p>Check operators, seat capacity, pickup times, and live route alerts where available.</p>
+            </div>
+          </article>
+        </div>
+        <div class="hero-cta reveal" style="margin-top:1.1rem">
+          <a class="btn btn-primary" href="features.html">See all features</a>
+          <a class="btn btn-ghost" href="get-app.html">Get the app</a>
         </div>
       </div>
     </section>
@@ -99,8 +143,6 @@
       <a class="built-by" href="https://futurifydesigns.com" target="_blank" rel="noopener noreferrer">Built by Futurify Designs</a>
     </div>
   </footer>
-
-  <a class="built-float" href="https://futurifydesigns.com" target="_blank" rel="noopener noreferrer">Built by Futurify Designs</a>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>

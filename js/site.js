@@ -234,13 +234,34 @@
     );
   });
 
-  // Soft floating badge
-  gsap.to(".built-float", {
-    y: -5,
-    duration: 1.8,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut",
+  // Country cards on regions page
+  const countryCards = gsap.utils.toArray(".country-card");
+  if (countryCards.length) {
+    gsap.fromTo(
+      countryCards,
+      { opacity: 0, y: 36 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: { trigger: ".country-grid", start: "top 90%" },
+      }
+    );
+  }
+
+  document.querySelectorAll(".country-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -6;
+      card.style.transform = `perspective(900px) rotateY(${x}deg) rotateX(${y}deg) translateY(-4px)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
   });
 
   // Nav CTA pulse once
