@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body class="page-bg page-bg-how">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Okowe home">
       <img src="assets/logo-mark.svg" alt="" class="brand-mark" />
@@ -39,7 +39,7 @@
   </div>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero page-hero-study">
       <div class="page-hero-inner">
         <p class="eyebrow reveal">How it works</p>
         <h1 class="reveal">Three steps. No guessing.</h1>
@@ -67,15 +67,15 @@
           </article>
         </div>
 
-        <div class="process reveal">
+        <div class="process reveal" id="enrolmentProcess">
           <h3>Enrolment flow</h3>
           <div class="process-track" aria-hidden="true">
             <span class="process-fill"></span>
           </div>
           <div class="process-labels">
-            <span><strong>Discover</strong>Browse schools</span>
-            <span><strong>Compare</strong>Shortlist options</span>
-            <span><strong>Act</strong>Apply &amp; prepare</span>
+            <span data-step="0"><strong>Discover</strong>Browse schools</span>
+            <span data-step="1"><strong>Compare</strong>Shortlist options</span>
+            <span data-step="2"><strong>Act</strong>Apply &amp; prepare</span>
           </div>
         </div>
 

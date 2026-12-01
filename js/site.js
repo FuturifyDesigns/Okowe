@@ -2,6 +2,9 @@
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // Hard-remove any leftover floating credit badges from older deploys / cache
+  document.querySelectorAll(".built-float").forEach((el) => el.remove());
+
   const header = document.querySelector(".site-header");
   const menuBtn = document.querySelector(".menu-btn");
   const mobileNav = document.querySelector(".mobile-nav");
@@ -23,13 +26,12 @@
     });
   });
 
-  // Card hover tilt (works without GSAP)
-  document.querySelectorAll(".f-card, .step, .region-card").forEach((card) => {
+  document.querySelectorAll(".f-card, .step, .region-card, .tree-node").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
-      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
-      card.style.transform = `perspective(800px) rotateY(${x}deg) rotateX(${y}deg) translateY(-4px)`;
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 7;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -7;
+      card.style.transform = `perspective(900px) rotateY(${x}deg) rotateX(${y}deg) translateY(-3px)`;
     });
     card.addEventListener("pointerleave", () => {
       card.style.transform = "";
@@ -83,65 +85,105 @@
   setupCarousel("#screenTrack", "#screenCaption", 2800);
   setupCarousel("#showcaseTrack", null, 3400);
 
-  // Immediate hero / page hero entrance
   const intro = gsap.utils.toArray(
     ".hero .reveal, .hero .reveal-phone, .page-hero .reveal, .coming-soon.reveal, .coming-soon .reveal"
   );
   if (intro.length) {
     gsap.fromTo(
       intro,
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out", clearProps: "transform" }
+      { opacity: 0, x: -28, y: 12 },
+      {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.09,
+        ease: "power3.out",
+        clearProps: "transform",
+      }
     );
   }
 
-  // Scroll reveals (skip already handled intro nodes)
   const introSet = new Set(intro);
-  gsap.utils.toArray(".reveal, .reveal-phone").forEach((el) => {
+  gsap.utils.toArray(".reveal, .reveal-phone").forEach((el, i) => {
     if (introSet.has(el)) return;
     if (
       el.classList.contains("f-card") ||
       el.classList.contains("step") ||
       el.classList.contains("region-card") ||
       el.classList.contains("photo-banner") ||
-      el.classList.contains("coming-soon")
+      el.classList.contains("coming-soon") ||
+      el.classList.contains("tree-node")
     ) {
       return;
     }
+    const fromLeft = i % 2 === 0;
     gsap.fromTo(
       el,
-      { opacity: 0, y: 28 },
+      { opacity: 0, x: fromLeft ? -40 : 40, y: 16 },
       {
         opacity: 1,
+        x: 0,
         y: 0,
         duration: 0.75,
         ease: "power3.out",
         clearProps: "transform",
         scrollTrigger: {
           trigger: el,
-          start: "top 92%",
+          start: "top 90%",
           toggleActions: "play none none none",
         },
       }
     );
   });
 
-  // Feature / content cards stagger
+  // Home / grid feature cards — left→right stagger off the section (avoids white gap under title)
   document.querySelectorAll(".feature-cards").forEach((grid) => {
     const cards = grid.querySelectorAll(".f-card");
+    const section = grid.closest(".section") || grid;
     gsap.fromTo(
       cards,
-      { opacity: 0, y: 40, scale: 0.97 },
+      { opacity: 0, x: -36, y: 14, scale: 0.98 },
       {
         opacity: 1,
+        x: 0,
         y: 0,
         scale: 1,
-        duration: 0.7,
-        stagger: 0.1,
+        duration: 0.6,
+        stagger: 0.07,
         ease: "power3.out",
         clearProps: "transform",
         scrollTrigger: {
-          trigger: grid,
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+  });
+
+  // Features page tree — alternate left / right on scroll
+  const treeNodes = gsap.utils.toArray(".tree-node");
+  treeNodes.forEach((node) => {
+    const fromLeft = node.classList.contains("tree-left");
+    gsap.fromTo(
+      node,
+      {
+        opacity: 0,
+        x: fromLeft ? -72 : 72,
+        y: 24,
+        rotate: fromLeft ? -1.5 : 1.5,
+      },
+      {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        rotate: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: node,
           start: "top 88%",
           toggleActions: "play none none none",
         },
@@ -149,20 +191,20 @@
     );
   });
 
-  // Process steps with numbered fill animation
   const steps = gsap.utils.toArray(".step");
   if (steps.length) {
     gsap.fromTo(
       steps,
-      { opacity: 0, y: 36 },
+      { opacity: 0, x: -30, y: 20 },
       {
         opacity: 1,
+        x: 0,
         y: 0,
         duration: 0.65,
-        stagger: 0.15,
+        stagger: 0.12,
         ease: "power3.out",
         clearProps: "transform",
-        scrollTrigger: { trigger: ".steps", start: "top 85%" },
+        scrollTrigger: { trigger: ".steps", start: "top 88%" },
       }
     );
 
@@ -184,32 +226,71 @@
     });
   }
 
-  // Process progress bar on how page
-  const process = document.querySelector(".process-track");
-  if (process) {
-    gsap.fromTo(
-      ".process-fill",
-      { scaleX: 0 },
-      {
-        scaleX: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: process,
-          start: "top 80%",
-          end: "bottom 40%",
-          scrub: true,
-        },
-      }
-    );
+  // Enrolment flow — autoplay process animation (not scroll scrub)
+  const processRoot = document.querySelector("#enrolmentProcess");
+  const processFill = processRoot?.querySelector(".process-fill");
+  const processLabels = processRoot
+    ? Array.from(processRoot.querySelectorAll(".process-labels span"))
+    : [];
+
+  if (processFill && processLabels.length) {
+    const setActive = (index) => {
+      processLabels.forEach((label, i) => {
+        label.classList.toggle("is-active", i === index);
+      });
+    };
+
+    gsap.set(processFill, { scaleX: 0 });
+    setActive(0);
+
+    const playProcess = () => {
+      const tl = gsap.timeline({
+        repeat: -1,
+        repeatDelay: 0.55,
+      });
+
+      tl.to(processFill, {
+        scaleX: 1 / 3,
+        duration: 1.05,
+        ease: "power2.inOut",
+        onStart: () => setActive(0),
+      })
+        .to(processFill, {
+          scaleX: 2 / 3,
+          duration: 1.05,
+          ease: "power2.inOut",
+          onStart: () => setActive(1),
+        })
+        .to(processFill, {
+          scaleX: 1,
+          duration: 1.05,
+          ease: "power2.inOut",
+          onStart: () => setActive(2),
+        })
+        .to({}, { duration: 0.7 })
+        .to(processFill, {
+          scaleX: 0,
+          duration: 0.45,
+          ease: "power1.in",
+          onStart: () => setActive(0),
+        });
+    };
+
+    ScrollTrigger.create({
+      trigger: processRoot,
+      start: "top 90%",
+      once: true,
+      onEnter: playProcess,
+    });
   }
 
-  // Region cards
-  gsap.utils.toArray(".region-card").forEach((card) => {
+  gsap.utils.toArray(".region-card").forEach((card, i) => {
     gsap.fromTo(
       card,
-      { opacity: 0, y: 40 },
+      { opacity: 0, x: i % 2 === 0 ? -40 : 40, y: 24 },
       {
         opacity: 1,
+        x: 0,
         y: 0,
         duration: 0.8,
         ease: "power3.out",
@@ -219,29 +300,29 @@
     );
   });
 
-  // Photo banner parallax-ish reveal
   gsap.utils.toArray(".photo-banner").forEach((banner) => {
     gsap.fromTo(
       banner,
-      { opacity: 0, y: 30 },
+      { opacity: 0, x: -30, y: 20 },
       {
         opacity: 1,
+        x: 0,
         y: 0,
         duration: 0.85,
         ease: "power3.out",
-        scrollTrigger: { trigger: banner, start: "top 90%" },
+        scrollTrigger: { trigger: banner, start: "top 92%" },
       }
     );
   });
 
-  // Country cards on regions page
   const countryCards = gsap.utils.toArray(".country-card");
   if (countryCards.length) {
     gsap.fromTo(
       countryCards,
-      { opacity: 0, y: 36 },
+      { opacity: 0, x: -36, y: 24 },
       {
         opacity: 1,
+        x: 0,
         y: 0,
         duration: 0.75,
         stagger: 0.12,
@@ -264,10 +345,11 @@
     });
   });
 
-  // Nav CTA pulse once
   gsap.fromTo(
     ".nav-cta",
     { scale: 1 },
     { scale: 1.04, duration: 0.7, yoyo: true, repeat: 1, ease: "power1.inOut", delay: 1.2 }
   );
+
+  ScrollTrigger.refresh();
 })();

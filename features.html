@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body class="page-bg page-bg-features">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Okowe home">
       <img src="assets/logo-mark.svg" alt="" class="brand-mark" />
@@ -39,7 +39,7 @@
   </div>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero page-hero-courtyard">
       <div class="page-hero-inner">
         <p class="eyebrow reveal">Features</p>
         <h1 class="reveal">Everything before enrolment day.</h1>
@@ -48,73 +48,75 @@
     </section>
 
     <section class="section">
-      <div class="section-inner feature-cards">
-        <article class="f-card">
-          <div class="f-card-media"><img src="assets/photos/campus.jpg" alt="Students on campus" /></div>
-          <div class="f-card-body">
-            <h3>School discovery</h3>
-            <p>Search registered private schools and open full campus cards with fees, level, and location.</p>
-          </div>
-        </article>
-        <article class="f-card">
-          <div class="f-card-media"><img src="assets/photos/planning.jpg" alt="Family planning school choices" /></div>
-          <div class="f-card-body">
-            <h3>Shortlist &amp; compare</h3>
-            <p>Select schools and review tuition, boarding, ratios, sports, and contacts in one matrix.</p>
-          </div>
-        </article>
-        <article class="f-card">
-          <div class="f-card-media"><img src="assets/photos/celebrate.jpg" alt="Academic achievement" /></div>
-          <div class="f-card-body">
-            <h3>Academic rankings</h3>
-            <p>Browse top schools by country, pass rates, and Cambridge or local exam pathways.</p>
-          </div>
-        </article>
-        <article class="f-card">
-          <div class="f-card-media"><img src="assets/photos/uniforms.jpg" alt="Uniform shop" /></div>
-          <div class="f-card-body">
-            <h3>Official store</h3>
-            <p>Shop blazers, kits, and stationery priced in BWP through Okowe Store &amp; Exchange.</p>
-          </div>
-        </article>
-        <article class="f-card">
-          <div class="f-card-media"><img src="assets/photos/supplies.jpg" alt="School supplies" /></div>
-          <div class="f-card-body">
-            <h3>Pre-loved &amp; donations</h3>
-            <p>Claim free or low-cost uniforms, or list items for other learners nearby.</p>
-          </div>
-        </article>
-        <article class="f-card">
-          <div class="f-card-media"><img src="assets/photos/tutoring.jpg" alt="Tutoring session" /></div>
-          <div class="f-card-body">
-            <h3>Tutoring hub</h3>
-            <p>Find verified tutors from primary through tertiary subjects, online or in person.</p>
-          </div>
-        </article>
-        <article class="f-card">
-          <div class="f-card-media"><img src="assets/photos/transport.jpg" alt="School shuttle" /></div>
-          <div class="f-card-body">
-            <h3>School transport</h3>
-            <p>Check operators, routes, seat availability, bookings, and live transit alerts.</p>
-          </div>
-        </article>
-        <article class="f-card">
-          <div class="f-card-media"><img src="assets/photos/support.jpg" alt="Youth counselling support" /></div>
-          <div class="f-card-body">
-            <h3>Youth social services</h3>
-            <p>Access confidential counselling links and youth well-being resources when needed.</p>
-          </div>
-        </article>
-        <article class="f-card f-card-teal reveal">
-          <div class="f-card-body">
-            <p class="card-kicker">Account</p>
-            <h3>Parent profile</h3>
-            <p>Save schools, track comparisons, and manage your shortlist from one profile.</p>
-            <div class="hero-cta">
-              <a class="btn btn-ghost" href="get-app.html">Coming soon</a>
+      <div class="section-inner">
+        <div class="feature-tree" id="featureTree">
+          <article class="tree-node tree-left">
+            <div class="tree-media"><img src="assets/photos/campus.jpg" alt="Students on campus" /></div>
+            <div class="tree-body">
+              <h3>School discovery</h3>
+              <p>Search registered private schools and open full campus cards with fees, level, and location.</p>
             </div>
-          </div>
-        </article>
+          </article>
+          <article class="tree-node tree-right">
+            <div class="tree-media"><img src="assets/photos/planning.jpg" alt="Family planning school choices" /></div>
+            <div class="tree-body">
+              <h3>Shortlist &amp; compare</h3>
+              <p>Select schools and review tuition, boarding, ratios, sports, and contacts in one matrix.</p>
+            </div>
+          </article>
+          <article class="tree-node tree-left">
+            <div class="tree-media"><img src="assets/photos/celebrate.jpg" alt="Academic achievement" /></div>
+            <div class="tree-body">
+              <h3>Academic rankings</h3>
+              <p>Browse top schools by country, pass rates, and Cambridge or local exam pathways.</p>
+            </div>
+          </article>
+          <article class="tree-node tree-right">
+            <div class="tree-media"><img src="assets/photos/uniforms.jpg" alt="Uniform shop" /></div>
+            <div class="tree-body">
+              <h3>Official store</h3>
+              <p>Shop blazers, kits, and stationery priced in BWP through Okowe Store &amp; Exchange.</p>
+            </div>
+          </article>
+          <article class="tree-node tree-left">
+            <div class="tree-media"><img src="assets/photos/supplies.jpg" alt="School supplies" /></div>
+            <div class="tree-body">
+              <h3>Pre-loved &amp; donations</h3>
+              <p>Claim free or low-cost uniforms, or list items for other learners nearby.</p>
+            </div>
+          </article>
+          <article class="tree-node tree-right">
+            <div class="tree-media"><img src="assets/photos/tutoring.jpg" alt="Tutoring session" /></div>
+            <div class="tree-body">
+              <h3>Tutoring hub</h3>
+              <p>Find verified tutors from primary through tertiary subjects, online or in person.</p>
+            </div>
+          </article>
+          <article class="tree-node tree-left">
+            <div class="tree-media"><img src="assets/photos/transport.jpg" alt="School shuttle" /></div>
+            <div class="tree-body">
+              <h3>School transport</h3>
+              <p>Check operators, routes, seat availability, bookings, and live transit alerts.</p>
+            </div>
+          </article>
+          <article class="tree-node tree-right">
+            <div class="tree-media"><img src="assets/photos/support.jpg" alt="Youth counselling support" /></div>
+            <div class="tree-body">
+              <h3>Youth social services</h3>
+              <p>Access confidential counselling links and youth well-being resources when needed.</p>
+            </div>
+          </article>
+          <article class="tree-node tree-left tree-cta">
+            <div class="tree-body" style="padding-top:1.15rem">
+              <p class="card-kicker">Account</p>
+              <h3>Parent profile</h3>
+              <p>Save schools, track comparisons, and manage your shortlist from one profile.</p>
+              <div class="hero-cta">
+                <a class="btn btn-ghost" href="get-app.html">Coming soon</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
@@ -132,7 +134,8 @@
       <a class="built-by" href="https://futurifydesigns.com" target="_blank" rel="noopener noreferrer">Built by Futurify Designs</a>
     </div>
   </footer>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="js/site.js"></script>
 </body>
