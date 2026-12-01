@@ -155,8 +155,9 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
     linear-gradient(105deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 250, 250, 0.88) 42%, rgba(244, 250, 250, 0.55) 68%, rgba(244, 250, 250, 0.28) 100%);
 }
 
-.hero-campus {
-  background-image: url("../assets/photos/hero-campus.jpg");
+.hero-home {
+  background-image: url("../assets/photos/hero-home.jpg");
+  background-position: center right;
 }
 
 .hero-grid {
@@ -351,20 +352,24 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
     linear-gradient(105deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 250, 250, 0.9) 48%, rgba(244, 250, 250, 0.55) 100%);
 }
 
-.page-hero-courtyard {
-  background-image: url("../assets/photos/hero-courtyard.jpg");
+.page-hero-features {
+  background-image: url("../assets/photos/hero-features.jpg");
+  background-position: center right;
 }
 
-.page-hero-study {
-  background-image: url("../assets/photos/hero-study.jpg");
+.page-hero-how {
+  background-image: url("../assets/photos/hero-how.jpg");
+  background-position: center right;
 }
 
-.page-hero-desk {
-  background-image: url("../assets/photos/hero-desk.jpg");
+.page-hero-regions {
+  background-image: url("../assets/photos/hero-regions.jpg");
+  background-position: center right;
 }
 
-.page-hero-campus {
-  background-image: url("../assets/photos/hero-campus.jpg");
+.page-hero-app {
+  background-image: url("../assets/photos/hero-home.jpg");
+  background-position: center right;
 }
 
 .page-hero h1 {
@@ -385,10 +390,10 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   background-attachment: fixed;
 }
 
-.page-bg-features { background-image: linear-gradient(180deg, rgba(247, 251, 251, 0.92), rgba(255, 255, 255, 0.97)), url("../assets/photos/hero-courtyard.jpg"); }
-.page-bg-how { background-image: linear-gradient(180deg, rgba(247, 251, 251, 0.93), rgba(255, 255, 255, 0.98)), url("../assets/photos/hero-study.jpg"); }
-.page-bg-regions { background-image: linear-gradient(180deg, rgba(247, 251, 251, 0.93), rgba(255, 255, 255, 0.98)), url("../assets/photos/hero-desk.jpg"); }
-.page-bg-app { background-image: linear-gradient(180deg, rgba(247, 251, 251, 0.94), rgba(255, 255, 255, 0.98)), url("../assets/photos/hero-campus.jpg"); }
+.page-bg-features { background-image: linear-gradient(180deg, rgba(247, 251, 251, 0.92), rgba(255, 255, 255, 0.97)), url("../assets/photos/hero-features.jpg"); }
+.page-bg-how { background-image: linear-gradient(180deg, rgba(247, 251, 251, 0.93), rgba(255, 255, 255, 0.98)), url("../assets/photos/hero-how.jpg"); }
+.page-bg-regions { background-image: linear-gradient(180deg, rgba(247, 251, 251, 0.93), rgba(255, 255, 255, 0.98)), url("../assets/photos/hero-regions.jpg"); }
+.page-bg-app { background-image: linear-gradient(180deg, rgba(247, 251, 251, 0.94), rgba(255, 255, 255, 0.98)), url("../assets/photos/hero-home.jpg"); }
 
 .section-head.center {
   margin-inline: auto;
@@ -421,20 +426,18 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 .f-card-media {
   height: 168px;
   overflow: hidden;
-  background: linear-gradient(180deg, #eef7f8, #e4f0f1);
-  display: grid;
-  place-items: center;
+  background: #eef7f8;
 }
 
 .f-card-media img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   transition: transform 0.45s ease;
 }
 
-.f-card:hover .f-card-media img { transform: scale(1.02); }
+.f-card:hover .f-card-media img { transform: scale(1.04); }
 
 .f-card-body { padding: 0.95rem 1rem 1.1rem; }
 
@@ -631,21 +634,32 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 }
 
 .coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
   max-width: 680px;
   margin: 0 auto;
   text-align: center;
-  padding: 1.5rem 0.5rem 2rem;
+  padding: 1.5rem 0.5rem 2.25rem;
 }
 
 .coming-soon h1,
 .coming-soon p,
 .coming-soon .badge {
   text-align: center;
+  width: 100%;
+}
+
+.coming-soon .hero-cta {
+  justify-content: center;
+  width: 100%;
 }
 
 .btn,
 .store-btn {
   text-align: center;
+  justify-content: center;
 }
 
 .coming-soon .badge {
@@ -692,11 +706,15 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   flex-wrap: wrap;
   gap: 0.6rem;
   justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto 0.35rem;
 }
 
 .store-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-width: 150px;
   padding: 0.65rem 0.9rem;
   border-radius: 12px;
@@ -711,7 +729,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   display: grid;
   line-height: 1.1;
   font-weight: 700;
-  text-align: left;
+  text-align: center;
 }
 
 .store-btn small {
@@ -849,7 +867,6 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 /* Only hide for animation when GSAP successfully boots */
 .gsap-on .reveal,
 .gsap-on .reveal-phone,
-.gsap-on .f-card,
 .gsap-on .step,
 .gsap-on .region-card,
 .gsap-on .photo-banner,
@@ -960,33 +977,38 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   margin-bottom: 0.15rem;
 }
 
-/* Features tree */
+/* Features tree — central trunk with alternating branches */
 .feature-tree {
+  --tree-gap: 1.75rem;
   position: relative;
-  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tree-gap);
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 0.5rem 0 1.5rem;
+  padding: 0.75rem 0 2rem;
 }
 
 .feature-tree::before {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 2rem;
-  left: 50%;
+  top: 0.5rem;
+  bottom: 1.5rem;
+  left: 1.15rem;
   width: 3px;
-  transform: translateX(-50%);
   border-radius: 999px;
-  background: linear-gradient(180deg, transparent, var(--teal) 8%, var(--teal) 92%, transparent);
-  opacity: 0.35;
+  background: linear-gradient(180deg, transparent, var(--teal) 6%, var(--teal) 94%, transparent);
+  opacity: 0.45;
+  z-index: 0;
 }
 
 .tree-node {
   position: relative;
+  z-index: 1;
   display: grid;
-  gap: 0.85rem;
-  width: min(100%, 440px);
-  margin: 0 0 1.35rem;
+  grid-template-rows: auto 1fr;
+  width: calc(100% - 2.4rem);
+  margin: 0 0 0 2.4rem;
   padding: 0;
   border-radius: var(--radius);
   background: #fff;
@@ -995,56 +1017,48 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   box-shadow: var(--shadow);
 }
 
+.tree-node::before {
+  content: "";
+  position: absolute;
+  top: 1.45rem;
+  left: -1.05rem;
+  width: 1.05rem;
+  height: 2px;
+  background: var(--teal);
+  opacity: 0.45;
+  z-index: 2;
+}
+
 .tree-node::after {
   content: "";
   position: absolute;
-  top: 1.35rem;
+  top: 1.25rem;
+  left: -1.35rem;
   width: 12px;
   height: 12px;
   border-radius: 50%;
   background: var(--teal);
   border: 3px solid #fff;
-  box-shadow: 0 0 0 2px rgba(10, 143, 150, 0.25);
-  z-index: 2;
-}
-
-.tree-left {
-  margin-right: auto;
-  margin-left: 0;
-}
-
-.tree-right {
-  margin-left: auto;
-  margin-right: 0;
-}
-
-.tree-left::after {
-  right: -6px;
-  left: auto;
-}
-
-.tree-right::after {
-  left: -6px;
-  right: auto;
+  box-shadow: 0 0 0 2px rgba(10, 143, 150, 0.22);
+  z-index: 3;
 }
 
 .tree-media {
-  min-height: 190px;
-  background: linear-gradient(180deg, #eef7f8, #e4f0f1);
-  display: grid;
-  place-items: center;
+  height: 200px;
+  overflow: hidden;
+  background: #eef7f8;
 }
 
 .tree-media img {
   width: 100%;
   height: 100%;
-  max-height: 220px;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
+  display: block;
 }
 
 .tree-body {
-  padding: 0 1.05rem 1.15rem;
+  padding: 1rem 1.05rem 1.15rem;
 }
 
 .tree-body h3 {
@@ -1065,6 +1079,8 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   color: #fff;
 }
 
+.tree-cta .tree-media { display: none; }
+
 .tree-cta .tree-body h3,
 .tree-cta .tree-body p,
 .tree-cta .card-kicker { color: #fff !important; }
@@ -1075,22 +1091,52 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   color: #fff;
 }
 
-@media (max-width: 799px) {
+@media (min-width: 900px) {
+  .feature-tree {
+    gap: 2.35rem;
+    padding-top: 1rem;
+  }
+
   .feature-tree::before {
-    left: 18px;
-    transform: none;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .tree-node {
-    width: calc(100% - 2rem);
-    margin-left: 2rem !important;
-    margin-right: 0 !important;
+    width: calc(50% - 2rem);
   }
 
-  .tree-node::after {
-    left: -22px !important;
-    right: auto !important;
+  .tree-left {
+    align-self: flex-start;
+    margin: 0 auto 0 0;
   }
+
+  .tree-right {
+    align-self: flex-end;
+    margin: 0 0 0 auto;
+  }
+
+  .tree-left::before {
+    left: auto;
+    right: -2rem;
+    width: 2rem;
+  }
+
+  .tree-left::after {
+    left: auto;
+    right: -2.35rem;
+  }
+
+  .tree-right::before {
+    left: -2rem;
+    width: 2rem;
+  }
+
+  .tree-right::after {
+    left: -2.35rem;
+  }
+
+  .tree-media { height: 220px; }
 }
 
 @media (min-width: 700px) {
@@ -1115,9 +1161,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 
   .f-card-media { height: 180px; }
   .photo-banner { min-height: 260px; }
-  .coming-visual img { height: 250px; object-fit: contain; background: #eef7f8; }
-  .tree-node { width: min(46%, 440px); }
-  .feature-tree { padding-top: 0.75rem; }
+  .coming-visual img { height: 250px; object-fit: cover; }
 }
 
 @media (min-width: 980px) {

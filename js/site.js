@@ -89,9 +89,10 @@
     ".hero .reveal, .hero .reveal-phone, .page-hero .reveal, .coming-soon.reveal, .coming-soon .reveal"
   );
   if (intro.length) {
+    const isGetApp = Boolean(document.querySelector(".coming-soon"));
     gsap.fromTo(
       intro,
-      { opacity: 0, x: -28, y: 12 },
+      { opacity: 0, x: isGetApp ? 0 : -28, y: isGetApp ? 18 : 12 },
       {
         opacity: 1,
         x: 0,
@@ -137,59 +138,73 @@
     );
   });
 
-  // Home / grid feature cards — left→right stagger off the section (avoids white gap under title)
+  // Home / grid feature cards — soft slide, keep visible (no white gap under title)
   document.querySelectorAll(".feature-cards").forEach((grid) => {
     const cards = grid.querySelectorAll(".f-card");
     const section = grid.closest(".section") || grid;
-    gsap.fromTo(
-      cards,
-      { opacity: 0, x: -36, y: 14, scale: 0.98 },
-      {
-        opacity: 1,
-        x: 0,
-        y: 0,
-        scale: 1,
-        duration: 0.6,
-        stagger: 0.07,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-      }
-    );
+    gsap.from(cards, {
+      x: -28,
+      y: 10,
+      duration: 0.55,
+      stagger: 0.06,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: section,
+        start: "top 88%",
+        toggleActions: "play none none none",
+      },
+    });
   });
 
   // Features page tree — alternate left / right on scroll
   const treeNodes = gsap.utils.toArray(".tree-node");
-  treeNodes.forEach((node) => {
-    const fromLeft = node.classList.contains("tree-left");
-    gsap.fromTo(
-      node,
-      {
-        opacity: 0,
-        x: fromLeft ? -72 : 72,
-        y: 24,
-        rotate: fromLeft ? -1.5 : 1.5,
-      },
-      {
-        opacity: 1,
-        x: 0,
-        y: 0,
-        rotate: 0,
-        duration: 0.85,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: node,
-          start: "top 88%",
-          toggleActions: "play none none none",
-        },
-      }
-    );
-  });
+  if (treeNodes.length) {
+    const treeMm = gsap.matchMedia();
+    treeMm.add("(min-width: 900px)", () => {
+      treeNodes.forEach((node) => {
+        const fromLeft = node.classList.contains("tree-left");
+        gsap.fromTo(
+          node,
+          { opacity: 0, x: fromLeft ? -80 : 80, y: 28 },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: node,
+              start: "top 86%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      });
+    });
+    treeMm.add("(max-width: 899px)", () => {
+      treeNodes.forEach((node) => {
+        gsap.fromTo(
+          node,
+          { opacity: 0, x: -40, y: 24 },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            duration: 0.75,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: node,
+              start: "top 90%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      });
+    });
+  }
 
   const steps = gsap.utils.toArray(".step");
   if (steps.length) {
