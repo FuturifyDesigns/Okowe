@@ -423,8 +423,12 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 }
 
 .card-showcase .showcase-slide .f-card-media {
-  aspect-ratio: 16 / 10;
-  max-height: 200px;
+  aspect-ratio: 4 / 3;
+}
+
+.card-showcase .showcase-slide .f-card-media img {
+  object-fit: cover;
+  object-position: center 22%;
 }
 
 .card-showcase .showcase-slide .f-card-body {
