@@ -157,9 +157,10 @@
     });
   });
 
-  // Home tools showcase — automatic one-by-one card marquee
+  // Home tools showcase — horizontal auto slideshow (one card at a time)
   const showcase = document.querySelector("#toolsShowcase");
   if (showcase) {
+    const viewport = showcase.querySelector(".card-showcase-viewport");
     const track = showcase.querySelector(".card-showcase-track");
     const slides = Array.from(showcase.querySelectorAll(".showcase-slide"));
     const dotsWrap = showcase.querySelector(".card-showcase-dots");
@@ -167,8 +168,9 @@
     const nextBtn = showcase.querySelector(".showcase-next");
     let index = 0;
     let timer = null;
-    const AUTO_MS = 3400;
+    const AUTO_MS = 3500;
 
+    if (dotsWrap) dotsWrap.innerHTML = "";
     slides.forEach((_, i) => {
       const dot = document.createElement("button");
       dot.type = "button";
@@ -178,47 +180,30 @@
       dot.addEventListener("click", () => goTo(i, true));
       dotsWrap?.appendChild(dot);
     });
-
     const dots = Array.from(dotsWrap?.querySelectorAll("button") || []);
 
-    const layout = () => {
-      if (!track || !slides.length) return;
-      const viewport = showcase.querySelector(".card-showcase-viewport");
-      const slide = slides[0];
-      const slideWidth = slide.getBoundingClientRect().width;
-      const gap = parseFloat(getComputedStyle(track).gap || "16") || 16;
-      const viewportWidth = viewport.getBoundingClientRect().width;
-      const offset = Math.max((viewportWidth - slideWidth) / 2, 0);
-      gsap.set(track, {
-        x: offset - index * (slideWidth + gap),
-      });
-    };
+    const slideWidth = () => (viewport ? viewport.clientWidth : 0);
 
     const sync = () => {
       slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
-      dots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === index);
+        dot.setAttribute("aria-selected", i === index ? "true" : "false");
+      });
     };
 
-    const goTo = (next, user = false) => {
-      if (!slides.length) return;
-      index = (next + slides.length) % slides.length;
+    const goTo = (next, user = false, animate = true) => {
+      if (!track || !slides.length) return;
+      index = ((next % slides.length) + slides.length) % slides.length;
       sync();
-      const slide = slides[0];
-      const viewport = showcase.querySelector(".card-showcase-viewport");
-      const slideWidth = slide.getBoundingClientRect().width;
-      const gap = parseFloat(getComputedStyle(track).gap || "16") || 16;
-      const viewportWidth = viewport.getBoundingClientRect().width;
-      const offset = Math.max((viewportWidth - slideWidth) / 2, 0);
-      gsap.to(track, {
-        x: offset - index * (slideWidth + gap),
-        duration: 0.7,
-        ease: "power3.inOut",
-      });
+      const x = -index * slideWidth();
+      if (animate) {
+        gsap.to(track, { x, duration: 0.65, ease: "power3.inOut", overwrite: true });
+      } else {
+        gsap.set(track, { x });
+      }
       if (user) restart();
     };
-
-    const next = () => goTo(index + 1);
-    const prev = () => goTo(index - 1, true);
 
     const stop = () => {
       if (timer) window.clearInterval(timer);
@@ -227,7 +212,7 @@
 
     const start = () => {
       stop();
-      timer = window.setInterval(next, AUTO_MS);
+      timer = window.setInterval(() => goTo(index + 1), AUTO_MS);
     };
 
     const restart = () => {
@@ -235,27 +220,21 @@
       start();
     };
 
-    nextBtn?.addEventListener("click", () => {
-      goTo(index + 1, true);
-    });
-    prevBtn?.addEventListener("click", prev);
+    goTo(0, false, false);
+    start();
 
+    nextBtn?.addEventListener("click", () => goTo(index + 1, true));
+    prevBtn?.addEventListener("click", () => goTo(index - 1, true));
     showcase.addEventListener("pointerenter", stop);
     showcase.addEventListener("pointerleave", start);
-
-    layout();
-    sync();
-    start();
-    window.addEventListener("resize", () => {
-      layout();
-    });
+    window.addEventListener("resize", () => goTo(index, false, false));
 
     gsap.from(showcase, {
       opacity: 0,
-      y: 18,
-      duration: 0.7,
+      y: 16,
+      duration: 0.65,
       ease: "power3.out",
-      scrollTrigger: { trigger: showcase, start: "top 90%" },
+      scrollTrigger: { trigger: showcase, start: "top 92%" },
     });
   }
 
