@@ -542,9 +542,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 
 .f-card-media picture,
 .tree-media picture {
-  position: absolute;
-  inset: 0;
-  display: block;
+  display: contents;
 }
 
 .f-card-media img {
@@ -552,6 +550,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: center 28%;
   transition: transform 0.45s ease;
@@ -1326,4 +1325,133 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 
   .feature-cards { grid-template-columns: repeat(3, 1fr); }
   .hero { padding-bottom: 2rem; }
+}
+
+/* Mobile polish */
+@media (max-width: 699px) {
+  .site-header {
+    padding-inline: 1rem;
+  }
+
+  .brand-word {
+    font-size: 0.95rem;
+  }
+
+  .hero {
+    padding: calc(var(--header-h) + 1rem) 1rem 1.25rem;
+  }
+
+  .hero h1 {
+    max-width: 14ch;
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+  }
+
+  .lede {
+    font-size: 0.94rem;
+  }
+
+  .hero-cta {
+    width: 100%;
+  }
+
+  .hero-cta .btn {
+    flex: 1 1 auto;
+    min-width: min(100%, 9.5rem);
+  }
+
+  .phone {
+    width: min(210px, 68vw);
+  }
+
+  .phone-lg {
+    width: min(230px, 72vw);
+  }
+
+  .strip {
+    padding-inline: 1rem;
+  }
+
+  .trust-inner {
+    justify-content: flex-start;
+    gap: 0.4rem 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  .section,
+  .page-hero {
+    padding-inline: 1rem;
+  }
+
+  .page-hero h1 {
+    max-width: 16ch;
+  }
+
+  .card-showcase {
+    max-width: min(100%, 360px);
+  }
+
+  .process-labels {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .process-labels span {
+    text-align: left;
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+
+  .process-labels span.is-active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  .showcase-list li {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .site-footer {
+    padding-inline: 1rem;
+    gap: 1rem;
+  }
+
+  .footer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .country-body {
+    padding: 0.95rem;
+  }
+
+  .error-panel {
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-cta {
+    display: none;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .store-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .store-btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
