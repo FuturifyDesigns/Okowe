@@ -305,8 +305,8 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 }
 
 .page-hero {
-  padding-top: calc(var(--header-h) + 1.5rem);
-  padding-bottom: 1.25rem;
+  padding-top: calc(var(--header-h) + 1.15rem);
+  padding-bottom: 1rem;
   background: var(--panel);
   border-bottom: 1px solid var(--line);
 }
@@ -696,12 +696,93 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   color: var(--navy);
 }
 
-.reveal,
-.reveal-phone { opacity: 0; }
+/* Only hide for animation when GSAP successfully boots */
+.gsap-on .reveal,
+.gsap-on .reveal-phone,
+.gsap-on .f-card,
+.gsap-on .step,
+.gsap-on .region-card,
+.gsap-on .photo-banner {
+  opacity: 0;
+}
+
+.no-gsap .reveal,
+.no-gsap .reveal-phone,
+.no-gsap .f-card,
+.no-gsap .step,
+.no-gsap .region-card,
+.no-gsap .photo-banner {
+  opacity: 1 !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .reveal-phone { opacity: 1; }
+  .reveal-phone,
+  .f-card,
+  .step,
+  .region-card,
+  .photo-banner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.f-card,
+.step,
+.region-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.process {
+  margin-top: 1.5rem;
+  padding: 1.2rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.process h3 {
+  margin: 0 0 0.85rem;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+
+.process-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: #d7e8ea;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.process-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: var(--teal);
+  border-radius: 999px;
+}
+
+.process-labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.process-labels span {
+  text-align: center;
+}
+
+.process-labels strong {
+  display: block;
+  color: var(--teal-dark);
+  margin-bottom: 0.15rem;
 }
 
 @media (min-width: 700px) {
