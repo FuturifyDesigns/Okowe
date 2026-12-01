@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How it works — Okowe</title>
+  <meta name="description" content="See how Okowe helps families choose a school in three clear steps." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Okowe home">
+      <img src="assets/logo-mark.svg" alt="" class="brand-mark" />
+      <span class="brand-word">OKOWE</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a class="active" href="how.html">How it works</a>
+      <a href="regions.html">Regions</a>
+      <a class="nav-cta" href="get-app.html">Get the app</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav" hidden>
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="how.html">How it works</a>
+    <a href="regions.html">Regions</a>
+    <a href="get-app.html">Get the app</a>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <p class="eyebrow reveal">How it works</p>
+        <h1 class="reveal">Three steps. No guessing.</h1>
+        <p class="reveal">Okowe keeps the process practical: pick a region, compare real options, then act on uniforms, transport, and admissions updates.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="section-inner">
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Choose your region</h3>
+            <p>Open Botswana or Zimbabwe and start with destinations that match where your family is looking.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-num">02</span>
+            <h3>Explore and compare</h3>
+            <p>Search schools, save favourites, and run a head-to-head comparison on fees, ratings, and fit.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Handle the next moves</h3>
+            <p>Track admissions news, arrange uniforms, book transport, or find tutoring from the same app.</p>
+          </article>
+        </div>
+
+        <div class="showcase" style="margin-top:2.5rem">
+          <div class="showcase-phone reveal-phone">
+            <div class="phone phone-lg">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="screen-track" id="screenTrack">
+                  <img src="assets/screens/countries-fit.jpg" alt="" data-label="Region" />
+                  <img src="assets/screens/explore-fit.jpg" alt="" data-label="Explore" />
+                  <img src="assets/screens/matrix-fit.jpg" alt="" data-label="Compare" />
+                  <img src="assets/screens/profile-fit.jpg" alt="" data-label="Profile" />
+                </div>
+              </div>
+            </div>
+            <p class="phone-caption" id="screenCaption">Region</p>
+          </div>
+          <div>
+            <p class="eyebrow reveal">Why it helps</p>
+            <h2 class="reveal">Less tab-switching. More clarity.</h2>
+            <ul class="showcase-list">
+              <li class="reveal">
+                <strong>Facts in one card</strong>
+                <span>Tuition, location, student count, and accreditation sit together before you dig deeper.</span>
+              </li>
+              <li class="reveal">
+                <strong>Comparison without spreadsheets</strong>
+                <span>The matrix shows the trade-offs parents usually try to track by hand.</span>
+              </li>
+              <li class="reveal">
+                <strong>School life covered</strong>
+                <span>Once you shortlist, Okowe still helps with store, transport, and support links.</span>
+              </li>
+            </ul>
+            <div class="hero-cta reveal" style="margin-top:1.3rem">
+              <a class="btn btn-primary" href="get-app.html">Get the app</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><img src="assets/logo-mark.svg" alt="" />
+      <div>
+        <strong>Okowe</strong>
+        <p>Curating excellence in education.</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p>© <span id="year"></span> Okowe</p>
+      <a class="built-by" href="https://futurifydesigns.com" target="_blank" rel="noopener noreferrer">Built by Futurify Designs</a>
+    </div>
+  </footer>
+
+  <a class="built-float" href="https://futurifydesigns.com" target="_blank" rel="noopener noreferrer">Built by Futurify Designs</a>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
