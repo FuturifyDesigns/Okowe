@@ -878,54 +878,32 @@ button:focus-visible {
 .store-btns {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.35rem 0.75rem;
   justify-content: center;
   align-items: center;
   width: 100%;
-  margin: 0 auto 0.35rem;
+  margin: 0 auto 0.55rem;
 }
 
-.store-btn {
+.store-badge {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.7rem;
-  min-width: 168px;
-  padding: 0.55rem 0.95rem;
-  border-radius: 12px;
-  background: #111;
-  border: 1px solid #111;
-  color: #fff;
-  opacity: 1;
+  justify-content: center;
+  line-height: 0;
+  opacity: 0.92;
   pointer-events: none;
 }
 
-.store-btn .store-logo {
-  width: 26px;
-  height: 26px;
-  flex: 0 0 26px;
-}
-
-.store-btn .store-logo img,
-.store-btn .store-logo svg {
-  width: 100%;
-  height: 100%;
+.store-badge img {
+  height: 48px;
+  width: auto;
+  max-width: 100%;
   display: block;
 }
 
-.store-btn span {
-  display: grid;
-  line-height: 1.05;
-  font-weight: 700;
-  text-align: left;
-  color: #fff;
-}
-
-.store-btn small {
-  font-size: 0.65rem;
-  font-weight: 500;
-  opacity: 0.8;
-  color: rgba(255, 255, 255, 0.85);
+.store-badge-play img {
+  height: 68px;
+  margin: -8px 0;
 }
 
 .coming-soon {
@@ -1498,11 +1476,14 @@ button:focus-visible {
 
   .store-btns {
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
   }
 
-  .store-btn {
-    width: 100%;
-    justify-content: center;
+  .store-badge img {
+    height: 44px;
+  }
+
+  .store-badge-play img {
+    height: 62px;
   }
 }
