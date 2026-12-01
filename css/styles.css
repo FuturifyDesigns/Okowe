@@ -382,10 +382,16 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   margin: 0 0 0.85rem;
 }
 
+#whatOkoweDoes .section-head {
+  margin-inline: auto;
+  text-align: center;
+}
+
 .card-showcase {
   position: relative;
-  margin-top: 0.15rem;
-  max-width: 720px;
+  margin: 0.15rem auto 0;
+  max-width: 420px;
+  width: 100%;
 }
 
 .card-showcase-viewport {
@@ -418,6 +424,19 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 
 .card-showcase .showcase-slide .f-card-media {
   aspect-ratio: 16 / 10;
+  max-height: 200px;
+}
+
+.card-showcase .showcase-slide .f-card-body {
+  padding: 0.85rem 0.95rem 1rem;
+}
+
+.card-showcase .showcase-slide h3 {
+  font-size: 1rem;
+}
+
+.card-showcase .showcase-slide p {
+  font-size: 0.86rem;
 }
 
 .card-showcase-controls {
@@ -515,6 +534,13 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #eef7f8;
+}
+
+.f-card-media picture,
+.tree-media picture {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 
 .f-card-media img {
